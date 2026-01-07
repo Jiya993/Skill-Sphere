@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Skill Sphere</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <style>
+        .profile-container {
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 3rem;
+        }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+        
+        .profile-sidebar {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 120px;
+        }
+        
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #4A90E2, #7AB8E8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3);
+        }
+        
+        .profile-name {
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .profile-name h2 {
+            color: #2D3561;
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .profile-name p {
+            color: #495057;
+            font-size: 0.9rem;
+        }
+        
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid rgba(74, 144, 226, 0.2);
+        }
+        
+        .profile-stat {
+            text-align: center;
+        }
+        
+        .profile-stat-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #4A90E2;
+            margin-bottom: 0.25rem;
+        }
+        
+        .profile-stat-label {
+            font-size: 0.85rem;
+            color: #495057;
+            font-weight: 600;
+        }
+        
+        .profile-main {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #2D3561;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(74, 144, 226, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2D3561;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid rgba(74, 144, 226, 0.2);
+            border-radius: 10px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            color: #2D3561;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #4A90E2;
+            background: white;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.15);
+        }
+        
+        .form-input:disabled {
+            background: rgba(200, 200, 200, 0.3);
+            cursor: not-allowed;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn-save {
+            background: linear-gradient(90deg, #4A90E2, #7AB8E8);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+        
+        .btn-cancel {
+            background: rgba(255, 255, 255, 0.5);
+            color: #2D3561;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            border: 2px solid rgba(74, 144, 226, 0.3);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span class="logo-text">Skill<span>Sphere</span></span>
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="student-dashboard.html">Dashboard</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+                
+                <div class="nav-buttons">
+                    <button onclick="auth.logout()" class="btn btn-outline">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                
+                <button class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="container">
+            <div class="profile-grid">
+                <!-- Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-name">
+                        <h2 id="userName">Loading...</h2>
+                        <p id="userEmail">email@example.com</p>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <div class="profile-stat-value" id="enrolledCourses">0</div>
+                            <div class="profile-stat-label">Courses</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-value" id="certificates">0</div>
+                            <div class="profile-stat-label">Certificates</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="profile-main">
+                    <h2 class="section-title">
+                        <i class="fas fa-user-edit"></i> Edit Profile
+                    </h2>
+                    
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-input" disabled>
+                            <small style="color: #495057; font-size: 0.85rem;">Email cannot be changed</small>
+                        </div>
+                        
+                        <div class="btn-group">
+                            <button type="submit" class="btn-save">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                            <button type="button" class="btn-cancel" onclick="loadProfile()">
+                                <i class="fas fa-undo"></i> Cancel
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <h2 class="section-title" style="margin-top: 3rem;">
+                        <i class="fas fa-lock"></i> Change Password
+                    </h2>
+                    
+                    <form id="passwordForm">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <input type="password" id="currentPassword" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newPassword">New Password</label>
+                            <input type="password" id="newPassword" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" class="form-input" required>
+                        </div>
+                        
+                        <div class="btn-group">
+                            <button type="submit" class="btn-save">
+                                <i class="fas fa-key"></i> Update Password
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+    // Check authentication
+    if (!auth.isLoggedIn()) {
+        window.location.href = 'login.html';
+    }
+
+    const user = auth.getUser();
+
+    // Load profile
+    function loadProfile() {
+        if (user && user.fullName && user.email) {
+            // Update sidebar
+            document.getElementById('userName').textContent = user.fullName;
+            document.getElementById('userEmail').textContent = user.email;
+            
+            // Update form fields
+            document.getElementById('fullName').value = user.fullName;
+            document.getElementById('email').value = user.email;
+            
+            // Update avatar with first letter
+            const avatarContainer = document.querySelector('.profile-avatar');
+            const firstLetter = user.fullName.charAt(0).toUpperCase();
+            avatarContainer.innerHTML = `<span style="font-size: 4rem; font-weight: 700;">${firstLetter}</span>`;
+        }
+    }
+
+    // Load stats
+    async function loadStats() {
+        try {
+            const enrollments = await api.getUserEnrollments(user.userId);
+            const certificates = await api.getUserCertificates(user.userId);
+            
+            if (enrollments.success) {
+                document.getElementById('enrolledCourses').textContent = enrollments.data.length;
+            }
+            
+            if (certificates.success) {
+                document.getElementById('certificates').textContent = certificates.data.length;
+            }
+        } catch (error) {
+            console.error('Error loading stats:', error);
+        }
+    }
+
+    // Update profile
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const newName = document.getElementById('fullName').value.trim();
+        
+        if (newName === user.fullName) {
+            showNotification('No changes to save', 'info');
+            return;
+        }
+        
+        // Update in localStorage (backend doesn't have update endpoint yet)
+        user.fullName = newName;
+        localStorage.setItem('user', JSON.stringify(user));
+        
+        showNotification('Profile updated successfully!', 'success');
+        loadProfile();
+    });
+
+    // Change password
+    document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const current = document.getElementById('currentPassword').value;
+        const newPass = document.getElementById('newPassword').value;
+        const confirm = document.getElementById('confirmPassword').value;
+        
+        if (newPass !== confirm) {
+            showNotification('Passwords do not match!', 'error');
+            return;
+        }
+        
+        if (newPass.length < 6) {
+            showNotification('Password must be at least 6 characters', 'error');
+            return;
+        }
+        
+        showNotification('Password change feature coming soon!', 'info');
+        document.getElementById('passwordForm').reset();
+    });
+
+    // Load data on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        loadProfile();
+        loadStats();
+    });
+</script>
+</body>
+</html>
+</body>
+</html>

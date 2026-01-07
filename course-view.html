@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course View - Skill Sphere</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <style>
+        /* Course View Specific Styles */
+        .course-view-container {
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 3rem;
+        }
+        
+        .course-hero {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .course-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #4A90E2 0%, #7AB8E8 100%);
+        }
+        
+        .course-hero-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+        
+        .course-info h1 {
+            font-size: 2.5rem;
+            color: #2D3561;
+            margin-bottom: 1rem;
+        }
+        
+        .course-info p {
+            font-size: 1.1rem;
+            color: #495057;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .course-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #495057;
+            font-weight: 600;
+        }
+        
+        .meta-item i {
+            color: #4A90E2;
+            font-size: 1.2rem;
+        }
+        
+        .course-sidebar {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            position: sticky;
+            top: 120px;
+        }
+        
+        .progress-card {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-circle {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            stroke-dasharray: 339.292;
+            stroke-dashoffset: 339.292;
+            transition: stroke-dashoffset 1s ease;
+            stroke: #4A90E2;
+            stroke-width: 8;
+            fill: none;
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #2D3561;
+        }
+        
+        .progress-label {
+            font-size: 0.9rem;
+            color: #495057;
+            font-weight: 600;
+        }
+        
+        .course-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .btn-action {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .btn-enroll {
+            background: linear-gradient(90deg, #4A90E2, #7AB8E8);
+            color: white;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .btn-enroll:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+        
+        .btn-certificate {
+            background: linear-gradient(90deg, #51CF66, #51CF66);
+            color: white;
+            box-shadow: 0 4px 15px rgba(81, 207, 102, 0.3);
+        }
+        
+        .btn-certificate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(81, 207, 102, 0.4);
+        }
+        
+        .lessons-section {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-header-lessons {
+            margin-bottom: 2rem;
+        }
+        
+        .section-header-lessons h2 {
+            font-size: 2rem;
+            color: #2D3561;
+            margin-bottom: 0.5rem;
+        }
+        
+        .section-header-lessons p {
+            color: #495057;
+        }
+        
+        .lessons-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .lesson-item {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .lesson-item:hover {
+            background: rgba(255, 255, 255, 0.7);
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lesson-item.completed {
+            border-color: #51CF66;
+            background: rgba(81, 207, 102, 0.1);
+        }
+        
+        .lesson-main {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex: 1;
+        }
+        
+        .lesson-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4A90E2, #7AB8E8);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .lesson-item.completed .lesson-icon {
+            background: linear-gradient(135deg, #51CF66, #51CF66);
+        }
+        
+        .lesson-details h3 {
+            font-size: 1.25rem;
+            color: #2D3561;
+            margin-bottom: 0.25rem;
+        }
+        
+        .lesson-details p {
+            color: #495057;
+            font-size: 0.9rem;
+        }
+        
+        .lesson-status {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .lesson-duration {
+            color: #4A90E2;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .lesson-check {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #4A90E2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4A90E2;
+            transition: all 0.3s ease;
+        }
+        
+        .lesson-item.completed .lesson-check {
+            background: #51CF66;
+            border-color: #51CF66;
+            color: white;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(30px);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+        
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 2px solid rgba(74, 144, 226, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h2 {
+            color: #2D3561;
+            font-size: 1.75rem;
+        }
+        
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #495057;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-close:hover {
+            color: #FF6B6B;
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        .video-container {
+            background: #000;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .video-placeholder {
+            text-align: center;
+            color: #fff;
+        }
+        
+        .video-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        .lesson-content {
+            color: #2D3561;
+            line-height: 1.8;
+        }
+        
+        .modal-footer {
+            padding: 2rem;
+            border-top: 2px solid rgba(74, 144, 226, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .btn-modal {
+            padding: 0.875rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-complete {
+            background: linear-gradient(90deg, #51CF66, #51CF66);
+            color: white;
+            box-shadow: 0 4px 15px rgba(81, 207, 102, 0.3);
+        }
+        
+        .btn-complete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(81, 207, 102, 0.4);
+        }
+        
+        .btn-next {
+            background: linear-gradient(90deg, #4A90E2, #7AB8E8);
+            color: white;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .btn-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .course-hero-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span class="logo-text">Skill<span>Sphere</span></span>
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="student-dashboard.html">Dashboard</a></li>
+                    <li><a href="index.html#courses">Courses</a></li>
+                </ul>
+                
+                <div class="nav-buttons">
+                    <span id="userName" style="color: #2D3561; font-weight: 600; margin-right: 1rem;"></span>
+                    <button onclick="auth.logout()" class="btn btn-outline" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                
+                <button class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="course-view-container">
+        <div class="container">
+            <!-- Course Hero -->
+            <div class="course-hero">
+                <div class="course-hero-content">
+                    <div class="course-info">
+                        <h1 id="courseTitle">Loading...</h1>
+                        <p id="courseDescription">Loading course details...</p>
+                        
+                        <div class="course-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-video"></i>
+                                <span id="lessonCount">0 Lessons</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Self-paced</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>Certificate included</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-sidebar">
+                        <div class="progress-card" id="progressCard" style="display: none;">
+                            <div class="progress-circle">
+                                <svg class="progress-ring" width="120" height="120">
+                                    <circle cx="60" cy="60" r="54" stroke="#E0F2F7" stroke-width="8" fill="none"></circle>
+                                    <circle id="progressRing" class="progress-ring-circle" cx="60" cy="60" r="54"></circle>
+                                </svg>
+                                <div class="progress-text" id="progressText">0%</div>
+                            </div>
+                            <div class="progress-label">Course Progress</div>
+                        </div>
+                        
+                        <div class="course-actions" id="courseActions">
+                            <!-- Actions will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lessons Section -->
+            <div class="lessons-section">
+                <div class="section-header-lessons">
+                    <h2><i class="fas fa-list"></i> Course Content</h2>
+                    <p>Click on any lesson to start learning</p>
+                </div>
+                
+                <div class="lessons-list" id="lessonsList">
+                    <!-- Lessons will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lesson Modal -->
+    <div id="lessonModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalLessonTitle">Lesson Title</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="video-container">
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                        <p>Video player will be here</p>
+                    </div>
+                </div>
+                <div class="lesson-content" id="modalLessonContent">
+                    Lesson content will appear here...
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-modal btn-complete" id="markCompleteBtn" onclick="markLessonComplete()">
+                    <i class="fas fa-check"></i> Mark as Complete
+                </button>
+                <button class="btn-modal btn-next" id="nextLessonBtn" onclick="nextLesson()">
+                    Next Lesson <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+        let currentCourse = null;
+        let currentLesson = null;
+        let lessons = [];
+        let completedLessons = [];
+        let isEnrolled = false;
+        let user = null;
+
+        // Get course ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const courseId = urlParams.get('id');
+
+        if (!courseId) {
+            window.location.href = 'index.html';
+        }
+
+        // Check if user is logged in
+        if (auth.isLoggedIn()) {
+            user = auth.getUser();
+            document.getElementById('userName').textContent = user.fullName;
+        } else {
+            document.getElementById('logoutBtn').outerHTML = '<a href="login.html" class="btn btn-primary">Login</a>';
+        }
+
+        // Load course
+        async function loadCourse() {
+            try {
+                const result = await api.getCourse(courseId);
+                
+                if (result.success) {
+                    currentCourse = result.data;
+                    lessons = currentCourse.lessons || [];
+                    
+                    // Update UI
+                    document.getElementById('courseTitle').textContent = currentCourse.title;
+                    document.getElementById('courseDescription').textContent = currentCourse.description;
+                    document.getElementById('lessonCount').textContent = `${lessons.length} Lessons`;
+                    
+                    // Load lessons
+                    loadLessons();
+                    
+                    // Check if enrolled
+                    if (user) {
+                        await checkEnrollment();
+                    } else {
+                        showEnrollButton();
+                    }
+                } else {
+                    showError('Failed to load course');
+                }
+            } catch (error) {
+                console.error('Error loading course:', error);
+                showError('Connection error');
+            }
+        }
+
+        // Check enrollment
+        async function checkEnrollment() {
+            try {
+                const result = await api.getUserEnrollments(user.userId);
+                
+                if (result.success) {
+                    const enrollment = result.data.find(e => e.course.courseId === parseInt(courseId));
+                    isEnrolled = !!enrollment;
+                    
+                    if (isEnrolled) {
+                        await loadProgress();
+                    } else {
+                        showEnrollButton();
+                    }
+                }
+            } catch (error) {
+                console.error('Error checking enrollment:', error);
+            }
+        }
+
+        // Show enroll button
+        function showEnrollButton() {
+            document.getElementById('courseActions').innerHTML = `
+                <button class="btn-action btn-enroll" onclick="enrollInCourse()">
+                    <i class="fas fa-user-plus"></i> Enroll Now
+                </button>
+            `;
+        }
+
+        // Enroll in course
+        async function enrollInCourse() {
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const result = await api.enrollInCourse(user.userId, courseId);
+            
+            if (result.success) {
+                showNotification('Successfully enrolled!', 'success');
+                isEnrolled = true;
+                await loadProgress();
+            } else {
+                showNotification(result.error || 'Enrollment failed', 'error');
+            }
+        }
+
+        // Load progress
+        async function loadProgress() {
+            try {
+                const result = await api.getCourseProgress(user.userId, courseId);
+                
+                if (result.success) {
+                    const progress = result.data;
+                    completedLessons = progress.completedLessons || [];
+                    
+                    // Update progress UI
+                    document.getElementById('progressCard').style.display = 'block';
+                    document.getElementById('progressText').textContent = Math.round(progress.progressPercentage) + '%';
+                    
+                    // Update progress ring
+                    const circle = document.getElementById('progressRing');
+                    const circumference = 2 * Math.PI * 54;
+                    const offset = circumference - (progress.progressPercentage / 100) * circumference;
+                    circle.style.strokeDashoffset = offset;
+                    
+                    // Update actions
+                    let actionsHTML = `
+                        <button class="btn-action btn-enroll" onclick="window.location.href='student-dashboard.html'">
+                            <i class="fas fa-arrow-left"></i> Back to Dashboard
+                        </button>
+                    `;
+                    
+                    if (progress.progressPercentage === 100) {
+                        actionsHTML += `
+                            <button class="btn-action btn-certificate" onclick="generateCertificate()">
+                                <i class="fas fa-certificate"></i> Get Certificate
+                            </button>
+                        `;
+                    }
+                    
+                    document.getElementById('courseActions').innerHTML = actionsHTML;
+                    
+                    // Update lessons list
+                    loadLessons();
+                }
+            } catch (error) {
+                console.error('Error loading progress:', error);
+            }
+        }
+
+        // Load lessons
+        function loadLessons() {
+            const container = document.getElementById('lessonsList');
+            container.innerHTML = '';
+            
+            if (lessons.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-video"></i>
+                        <h3>No Lessons Available</h3>
+                        <p>This course doesn't have any lessons yet</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            lessons.forEach((lesson, index) => {
+                const isCompleted = completedLessons.includes(lesson.lessonId);
+                
+                const lessonItem = document.createElement('div');
+                lessonItem.className = `lesson-item ${isCompleted ? 'completed' : ''}`;
+                lessonItem.onclick = () => openLesson(lesson, index);
+                
+                lessonItem.innerHTML = `
+                    <div class="lesson-main">
+                        <div class="lesson-icon">
+                            <i class="fas ${isCompleted ? 'fa-check-circle' : 'fa-play'}"></i>
+                        </div>
+                        <div class="lesson-details">
+                            <h3>Lesson ${index + 1}: ${lesson.title}</h3>
+                            <p>${lesson.content ? lesson.content.substring(0, 100) + '...' : 'Click to view lesson content'}</p>
+                        </div>
+                    </div>
+                    <div class="lesson-status">
+                        <div class="lesson-duration">
+                            <i class="fas fa-clock"></i>
+                            <span>10 min</span>
+                        </div>
+                        <div class="lesson-check">
+                            <i class="fas ${isCompleted ? 'fa-check' : ''}"></i>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(lessonItem);
+            });
+        }
+
+        // Open lesson modal
+        function openLesson(lesson, index) {
+            if (!isEnrolled && user) {
+                showNotification('Please enroll in the course first', 'warning');
+                return;
+            }
+            
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            currentLesson = { ...lesson, index };
+            
+            document.getElementById('modalLessonTitle').textContent = `Lesson ${index + 1}: ${lesson.title}`;
+            document.getElementById('modalLessonContent').innerHTML = `
+                <h3>Lesson Content</h3>
+                <p>${lesson.content || 'No content available for this lesson yet.'}</p>
+            `;
+            
+            const isCompleted = completedLessons.includes(lesson.lessonId);
+            const completeBtn = document.getElementById('markCompleteBtn');
+            
+            if (isCompleted) {
+                completeBtn.innerHTML = '<i class="fas fa-check-circle"></i> Completed';
+                completeBtn.style.background = 'linear-gradient(90deg, #51CF66, #51CF66)';
+                completeBtn.disabled = true;
+            } else {
+                completeBtn.innerHTML = '<i class="fas fa-check"></i> Mark as Complete';
+                completeBtn.style.background = 'linear-gradient(90deg, #4A90E2, #7AB8E8)';
+                completeBtn.disabled = false;
+            }
+            
+            // Show/hide next button
+            const nextBtn = document.getElementById('nextLessonBtn');
+            if (index < lessons.length - 1) {
+                nextBtn.style.display = 'flex';
+            } else {
+                nextBtn.style.display = 'none';
+            }
+            
+            document.getElementById('lessonModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('lessonModal').classList.remove('active');
+        }
+
+        // Mark lesson complete
+        async function markLessonComplete() {
+            if (!currentLesson) return;
+            
+            const result = await api.markLessonComplete(user.userId, currentLesson.lessonId);
+            
+            if (result.success) {
+                showNotification('Lesson marked as complete!', 'success');
+                completedLessons.push(currentLesson.lessonId);
+                await loadProgress();
+                closeModal();
+            } else {
+                showNotification('Failed to mark lesson complete', 'error');
+            }
+        }
+
+        // Next lesson
+        function nextLesson() {
+            closeModal();
+            if (currentLesson && currentLesson.index < lessons.length - 1) {
+                openLesson(lessons[currentLesson.index + 1], currentLesson.index + 1);
+            }
+        }
+
+        // Generate certificate
+        async function generateCertificate() {
+            const result = await api.generateCertificate(user.userId, courseId);
+            
+            if (result.success) {
+                showNotification('Certificate generated! Check your dashboard.', 'success');
+                setTimeout(() => {
+                    window.location.href = 'student-dashboard.html';
+                }, 2000);
+            } else {
+                showNotification(result.error || 'Failed to generate certificate', 'error');
+            }
+        }
+
+        function showError(message) {
+            showNotification(message, 'error');
+        }
+
+        // Load course on page load
+        document.addEventListener('DOMContentLoaded', loadCourse);
+        
+        // Mobile menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileToggle.classList.toggle('active');
+            });
+        }
+        
+        // Close modal when clicking outside
+        document.getElementById('lessonModal').addEventListener('click', (e) => {
+            if (e.target.id === 'lessonModal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

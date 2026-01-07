@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Skill Sphere</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <style>
+        /* Dashboard Specific Styles */
+        .dashboard-container {
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 3rem;
+        }
+        
+        .dashboard-header {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dashboard-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .user-info h1 {
+            font-size: 2rem;
+            color: #2D3561;
+            margin-bottom: 0.5rem;
+        }
+        
+        .user-info p {
+            color: #495057;
+            font-size: 1rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 1.75rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #4A90E2 0%, #7AB8E8 100%);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4A90E2, #7AB8E8);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: white;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .stat-value {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #2D3561;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            color: #495057;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        
+        .section-title {
+            font-size: 1.75rem;
+            color: #2D3561;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .section-title i {
+            color: #4A90E2;
+        }
+        
+        .courses-section,
+        .certificates-section {
+            margin-bottom: 3rem;
+        }
+        
+        .course-card-dashboard {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .course-card-dashboard:hover {
+            transform: translateX(10px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+        
+        .course-info h3 {
+            font-size: 1.5rem;
+            color: #2D3561;
+            margin-bottom: 0.5rem;
+        }
+        
+        .course-meta-info {
+            display: flex;
+            gap: 1.5rem;
+            color: #495057;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .course-meta-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        .course-meta-info i {
+            color: #4A90E2;
+        }
+        
+        .progress-section {
+            margin-top: 1rem;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .progress-label {
+            font-weight: 600;
+            color: #2D3561;
+            font-size: 0.9rem;
+        }
+        
+        .progress-percentage {
+            font-weight: 700;
+            color: #4A90E2;
+            font-size: 0.95rem;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background: rgba(74, 144, 226, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4A90E2 0%, #7AB8E8 100%);
+            border-radius: 10px;
+            transition: width 1s ease;
+            position: relative;
+        }
+        
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        .course-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .btn-dashboard {
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-continue {
+            background: linear-gradient(90deg, #4A90E2, #7AB8E8);
+            color: white;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .btn-continue:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+        
+        .btn-view {
+            background: rgba(255, 255, 255, 0.5);
+            color: #2D3561;
+            border: 2px solid rgba(74, 144, 226, 0.3);
+        }
+        
+        .btn-view:hover {
+            background: rgba(255, 255, 255, 0.8);
+            border-color: #4A90E2;
+        }
+        
+        .certificate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .certificate-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(30px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .certificate-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(74, 144, 226, 0.1), rgba(122, 184, 232, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .certificate-card:hover::before {
+            opacity: 1;
+        }
+        
+        .certificate-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .certificate-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4A90E2, #7AB8E8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 8px 25px rgba(74, 144, 226, 0.3);
+        }
+        
+        .certificate-title {
+            font-size: 1.25rem;
+            color: #2D3561;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+        
+        .certificate-code {
+            font-family: 'Courier New', monospace;
+            color: #4A90E2;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .certificate-date {
+            color: #495057;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-download {
+            background: linear-gradient(90deg, #4A90E2, #7AB8E8);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 2px dashed rgba(74, 144, 226, 0.3);
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: rgba(74, 144, 226, 0.3);
+            margin-bottom: 1rem;
+        }
+        
+        .empty-state h3 {
+            color: #2D3561;
+            margin-bottom: 0.5rem;
+        }
+        
+        .empty-state p {
+            color: #495057;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span class="logo-text">Skill<span>Sphere</span></span>
+                </a>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="student-dashboard.html">Dashboard</a></li>
+                    <li><a href="index.html#courses">Browse Courses</a></li>
+                    <li><a href="#my-courses">My Courses</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+                
+                <div class="nav-buttons">
+                    <span id="userName" style="color: #2D3561; font-weight: 600; margin-right: 1rem;"></span>
+                    <button onclick="auth.logout()" class="btn btn-outline">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                
+                <button class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="dashboard-header-content">
+                    <div class="user-info">
+                        <h1 id="welcomeMessage">Welcome back, Student! 👋</h1>
+                        <p id="userEmail">student@example.com</p>
+                    </div>
+                    <div class="header-actions">
+                        <a href="index.html#courses" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Browse Courses
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="stat-value" id="enrolledCount">0</div>
+                    <div class="stat-label">Enrolled Courses</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-value" id="completedCount">0</div>
+                    <div class="stat-label">Completed Courses</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="stat-value" id="certificatesCount">0</div>
+                    <div class="stat-label">Certificates Earned</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-value" id="avgProgress">0%</div>
+                    <div class="stat-label">Average Progress</div>
+                </div>
+            </div>
+
+            <!-- My Courses Section -->
+            <div class="courses-section" id="my-courses">
+                <h2 class="section-title">
+                    <i class="fas fa-book-open"></i>
+                    My Courses
+                </h2>
+                <div id="enrolledCourses">
+                    <!-- Courses will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Certificates Section -->
+            <div class="certificates-section" id="certificates">
+                <h2 class="section-title">
+                    <i class="fas fa-certificate"></i>
+                    My Certificates
+                </h2>
+                <div class="certificate-grid" id="certificatesGrid">
+                    <!-- Certificates will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    
+    <script>
+    // Check authentication
+    // Check authentication
+if (!auth.isLoggedIn()) {
+    window.location.href = 'login.html';
+}
+
+const user = auth.getUser();
+
+    
+    // Display user info IMMEDIATELY
+    if (user && user.fullName && user.email) {
+        document.getElementById('userName').textContent = user.fullName;
+        document.getElementById('welcomeMessage').innerHTML = `Welcome back, ${user.fullName}! 👋`;
+        document.getElementById('userEmail').textContent = user.email;
+    }
+
+    // Load enrolled courses
+   async function loadEnrolledCourses() {
+    const container = document.getElementById('enrolledCourses');
+    container.innerHTML = '<div style="text-align: center; padding: 2rem; color: #4A90E2;"><i class="fas fa-spinner fa-spin" style="font-size: 2rem;"></i></div>';
+
+    try {
+        const result = await api.getUserEnrollments(user.userId);
+        
+        console.log('Enrollment result:', result); // Debug log
+        
+        if (result.success && result.data && result.data.length > 0) {
+            container.innerHTML = '';
+            let completedCount = 0;
+            let totalProgress = 0;
+            
+            for (const enrollment of result.data) {
+                // Handle different API response structures
+                const course = enrollment.course || enrollment;
+                const courseId = course.courseId || enrollment.courseId;
+                
+                console.log('Processing course:', course); // Debug log
+                
+                if (!courseId) {
+                    console.error('No courseId found in enrollment:', enrollment);
+                    continue;
+                }
+                
+                // Get progress for each course
+                const progressResult = await api.getCourseProgress(user.userId, courseId);
+                const progress = progressResult.success ? progressResult.data : { 
+                    completedLessons: 0, 
+                    totalLessons: course.lessons?.length || 0, 
+                    progressPercentage: 0 
+                };
+                
+                if (progress.progressPercentage === 100) completedCount++;
+                totalProgress += progress.progressPercentage;
+                
+                const courseCard = createCourseCard(course, progress);
+                container.appendChild(courseCard);
+            }
+            
+            // Update stats
+            document.getElementById('enrolledCount').textContent = result.data.length;
+            document.getElementById('completedCount').textContent = completedCount;
+            document.getElementById('avgProgress').textContent = Math.round(totalProgress / result.data.length) + '%';
+        } else {
+            console.log('No enrollments found or empty data'); // Debug log
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-book-open"></i>
+                    <h3>No Enrolled Courses Yet</h3>
+                    <p>Start your learning journey by enrolling in a course!</p>
+                    <a href="index.html#courses" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Browse Courses
+                    </a>
+                </div>
+            `;
+        }
+    } catch (error) {
+        console.error('Error loading courses:', error);
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h3>Failed to Load Courses</h3>
+                <p>${error.message || 'Please try again later'}</p>
+            </div>
+        `;
+    }
+}
+
+    function createCourseCard(course, progress) {
+    const card = document.createElement('div');
+    card.className = 'course-card-dashboard';
+    
+    // Handle different data structures
+    const courseTitle = course.courseTitle || course.title || 'Untitled Course';
+    const courseId = course.courseId;
+    const lessonCount = course.lessons?.length || 0;
+    
+    card.innerHTML = `
+        <div class="course-header">
+            <div class="course-info">
+                <h3>${courseTitle}</h3>
+                <div class="course-meta-info">
+                    <span><i class="fas fa-video"></i> ${lessonCount} Lessons</span>
+                    <span><i class="fas fa-clock"></i> Self-paced</span>
+                </div>
+            </div>
+        </div>
+        <div class="progress-section">
+            <div class="progress-header">
+                <span class="progress-label">Progress</span>
+                <span class="progress-percentage">${Math.round(progress.progressPercentage)}%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" style="width: ${progress.progressPercentage}%"></div>
+            </div>
+        </div>
+        <div class="course-actions">
+            <button class="btn-dashboard btn-continue" onclick="viewCourse(${courseId})">
+                <i class="fas fa-play"></i> Continue Learning
+            </button>
+            <button class="btn-dashboard btn-view" onclick="viewCourse(${courseId})">
+                <i class="fas fa-eye"></i> View Details
+            </button>
+        </div>
+    `;
+    
+    return card;
+}
+
+    async function loadCertificates() {
+        const grid = document.getElementById('certificatesGrid');
+        
+        try {
+            const result = await api.getUserCertificates(user.userId);
+            
+            if (result.success && result.data.length > 0) {
+                grid.innerHTML = '';
+                
+                result.data.forEach(cert => {
+                    const certCard = document.createElement('div');
+                    certCard.className = 'certificate-card';
+                    
+                    certCard.innerHTML = `
+                        <div class="certificate-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3 class="certificate-title">${cert.courseName}</h3>
+                        <div class="certificate-code">Certificate: ${cert.certificateCode}</div>
+                        <div class="certificate-date">Issued: ${formatDate(cert.issueDate)}</div>
+                        <button class="btn-download" onclick="downloadCertificate('${cert.certificateCode}')">
+                            <i class="fas fa-download"></i> Download Certificate
+                        </button>
+                    `;
+                    
+                    grid.appendChild(certCard);
+                });
+                
+                document.getElementById('certificatesCount').textContent = result.data.length;
+            } else {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <i class="fas fa-certificate"></i>
+                        <h3>No Certificates Yet</h3>
+                        <p>Complete courses to earn certificates!</p>
+                    </div>
+                `;
+            }
+        } catch (error) {
+            console.error('Error loading certificates:', error);
+        }
+    }
+
+    function viewCourse(courseId) {
+        window.location.href = `course-view.html?id=${courseId}`;
+    }
+
+    function downloadCertificate(code) {
+        showNotification('Certificate download feature coming soon!', 'info');
+    }
+
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    }
+
+    // Initialize on page load
+    loadEnrolledCourses();
+    loadCertificates();
+</script>
+</body>
+</html>
